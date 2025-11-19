@@ -1,5 +1,7 @@
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.util.ArrayList;
 
 public class MetodoQuick {
@@ -65,5 +67,20 @@ public class MetodoQuick {
         int temporal = lista.get(a);
         lista.set(a, lista.get(b));
         lista.set(b, temporal);
+    }
+
+    public void guardarArchivo(String ruta, ArrayList<Integer> lista) {
+        try {
+            FileWriter fw = new FileWriter(ruta);
+            BufferedWriter bw = new BufferedWriter(fw);
+
+            for (int i = 0; i < lista.size(); i++) {
+                bw.write(lista.get(i) + " ");
+            }
+            
+            bw.close();
+        } catch (Exception e) {
+            System.out.println("Error al guardar el archivo.");
+        }
     }
 }
